@@ -1,4 +1,4 @@
-from database import Base
+from app.core.database import Base
 from datetime import date
 from sqlalchemy import ForeignKey, Date, Float, Integer, CheckConstraint
 from sqlalchemy.orm import mapped_column, Mapped

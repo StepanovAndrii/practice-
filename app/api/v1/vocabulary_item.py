@@ -1,13 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from typing import Annotated
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, delete
+from sqlalchemy import select, delete, update
 from uuid import UUID
-from database import get_session_async
-from schemas.vocabulary_item import VocabularyItemCreate
-from models.vocabulary_item import VocabularyItem
-from models.vocabulary import Vocabulary
-from models.item_metadata import ItemMetadata
+from app.core.database import get_session_async
+from app.schemas.vocabulary_item import VocabularyItemCreate
+from app.models.vocabulary_item import VocabularyItem
+from app.models.vocabulary import Vocabulary
+from app.models.item_metadata import ItemMetadata
 
 router = APIRouter()
 
@@ -82,6 +82,19 @@ async def get_vocabulary_items(
         select(VocabularyItem)
         .where(VocabularyItem.vocabulary_id == vocabulary_id)
     )).all()
+
+@router.patch('{/item_id}')
+async def partially_update_vocabulary_item(
+    item_id: UUID,
+    database: Annotated[AsyncSession, Depends(get_session_async)]
+):
+    
+    
+    await database.scalar(
+        update(VocabularyItem)
+        .where(VocabularyItem.id == item_id)
+        .values()
+    )
 
 @router.delete(
         '/{item_id}',

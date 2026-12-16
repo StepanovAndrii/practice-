@@ -1,26 +1,28 @@
-import os
+from app.models.vocabulary import Vocabulary
+from app.models.vocabulary_item import VocabularyItem
+from app.models.item_metadata import ItemMetadata
 
-from models.vocabulary import Vocabulary
-from models.vocabulary_item import VocabularyItem
-from models.item_metadata import ItemMetadata
+from app.core.database import get_database_url
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
-from database import Base
-from dotenv import load_dotenv
+from app.core.database import Base
 
 from alembic import context
 
-load_dotenv()
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
 
-postgresql_connection_string = os.getenv('POSTGRES_CONNECTION')
-if postgresql_connection_string:
-    postgresql_connection_string = postgresql_connection_string.replace('asyncpg', 'psycopg2')
-    config.set_main_option('sqlalchemy.url', postgresql_connection_string)
+postgresql_connection_string = get_database_url(driver='psycopg2')
+
+print(postgresql_connection_string)
+
+config.set_main_option(
+    'sqlalchemy.url',
+    postgresql_connection_string
+)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

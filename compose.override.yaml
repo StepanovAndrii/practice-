@@ -1,0 +1,7 @@
+services:
+  api:
+    volumes:
+      - ./alembic/:/app/alembic/
+      - ./app/:/app/app/
+    environment:
+      - PYTHONDONTWRITEBYTECODE="1"

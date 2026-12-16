@@ -2,8 +2,8 @@ from uuid import UUID, uuid4
 from sqlalchemy import UUID as SQLALCHEMY_UUID, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database import Base
-from models.vocabulary_item import VocabularyItem
+from app.core.database import Base
+from app.models.vocabulary_item import VocabularyItem
 
 class Vocabulary(Base):
     __tablename__ = 'vocabularies'

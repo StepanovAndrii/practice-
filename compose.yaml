@@ -1,0 +1,56 @@
+services:
+  database:
+    image: postgres@sha256:9770878138a2e83abcb10856d30cc3f24dae0d317bb956db6ab9159de6c3c80d
+    container_name: practice_database
+    volumes:
+      - postgres_data:/var/lib/postgresql/18/docker
+    env_file:
+      - .env
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - web-database-network
+      - migration-database-network
+
+  migration:
+    build: .
+    image: stepanovandrii/practice:latest
+    command: ["alembic", "upgrade", "head"]
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_HOST=database
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - migration-database-network
+    restart: "no"
+
+  api:
+    image: stepanovandrii/practice:latest
+    container_name: practice_api
+    env_file:
+      - .env
+    environment:
+      - POSTGRES_HOST=database
+    networks:
+      - web-database-network
+    ports:
+      - '8000:8000'
+    depends_on: 
+      migration:
+        condition: service_completed_successfully
+
+networks:
+  web-database-network:
+    driver: bridge
+  migration-database-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

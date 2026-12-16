@@ -1,11 +1,11 @@
 from sqlalchemy import UUID as SQLALCHEMY_UUID, String, DateTime, ForeignKey, UniqueConstraint, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from database import Base
+from app.core.database import Base
 from uuid import UUID
 from datetime import datetime, UTC
 
-from models.item_metadata import ItemMetadata
+from app.models.item_metadata import ItemMetadata
 
 class VocabularyItem(Base):
     __tablename__ = 'vocabulary_items'

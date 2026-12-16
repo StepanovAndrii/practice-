@@ -1,14 +1,14 @@
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from schemas.vocabulary import VocabularyCreate, VocabularyCreateResponse, VocabularyResponse, VocabularyPartiallyUpdate
+from app.schemas.vocabulary import VocabularyCreate, VocabularyCreateResponse, VocabularyResponse, VocabularyPartiallyUpdate
 from typing import Annotated
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, func, delete
-from database import get_session_async
-from models.vocabulary import Vocabulary
-from models.vocabulary_item import VocabularyItem
-from models.item_metadata import ItemMetadata
+from app.core.database import get_session_async
+from app.models.vocabulary import Vocabulary
+from app.models.vocabulary_item import VocabularyItem
+from app.models.item_metadata import ItemMetadata
 from datetime import date
 
 router = APIRouter()

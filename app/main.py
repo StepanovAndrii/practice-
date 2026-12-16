@@ -1,7 +1,8 @@
 import uvicorn
 
 from fastapi import FastAPI, APIRouter
-from api.v1 import vocabulary, vocabulary_item, sentence, suggestion
+from app.api.v1 import vocabulary_item
+from app.api.v1 import sentence, suggestion, vocabulary
 
 app = FastAPI()
 
